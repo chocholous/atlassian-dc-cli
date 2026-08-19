@@ -2,10 +2,37 @@
 
 Minimální repo pro práci s **self-hosted Jira Data Center a Confluence
 Data Center** přímo přes REST API — curl podle bezpečného vzoru, ověřovací
-skript a připnutá OpenAPI specifikace. Bez MCP.
+skript a připnutá OpenAPI specifikace. Bez MCP: funguje s čímkoli, co umí
+spustit shell.
 
-Změřená fakta a pasti Data Center jsou ve skillu `atlassian-dc`, který si Claude
-načte sám.
+## Co repo umožňuje
+
+- **Ověřit přístup a drift verzí** (`bin/atl-check`): GET na `/myself`,
+  `/serverInfo`, `/user/current` a applinks manifest, porovnání verzí proti
+  `config/pins.json`. Kontrakt rc kódů: **0** vše ok, **1** selhání nebo
+  drift, **2** nic neověřeno (chybí token) — hodí se jako healthcheck v CI.
+- **Dotazovat připnutou OpenAPI specifikaci** (`bin/atl-spec`): stažení
+  s ověřením sha256, grep cest a metod, výpis parametrů — bez čtení 1 MB
+  JSONu.
+- **Bezpečný curl vzor** pro libovolný endpoint: token na stdin (`-K -`),
+  nikdy v argv ani přes `-H`.
+- **Změřená fakta o DC REST API** (skill `atlassian-dc`): čím se Data Center
+  liší od Cloudu, které cesty vrací 403/404 a proč, pasti createmeta/epic —
+  změřeno proti živým instancím, ne opsáno z dokumentace.
+
+## Kde to použiješ
+
+| Nástroj | Co z repa využiješ | Jak |
+|---|---|---|
+| **shell / CI / cron** | `atl-check`, `atl-spec`, curl vzor | žádná závislost kromě `curl`, `jq`, bash |
+| **Claude Code** | skripty + skill | skill se načítá z `.claude/skills/` ([docs: Skills](https://code.claude.com/docs/en/skills)), skripty přes Bash |
+| **claude.ai** | skill (fakta o DC API) | složku `.claude/skills/atlassian-dc/` zabal do zipu a nahraj v *Customize → Skills* ([návod](https://support.claude.com/en/articles/12512180-use-skills-in-claude)); skripty tam nepoběží — potřebují síť k tvé instanci |
+| **jiní agenti / nástroje** | skripty + curl vzor | cokoli, co umí spustit shell |
+
+Chceš místo REST volání MCP nástroje? Sesterská repa:
+[atlassian-dc-mcp](https://github.com/chocholous/atlassian-dc-mcp) (konfigurace)
+nebo [atlassian-dc-plugin](https://github.com/chocholous/atlassian-dc-plugin)
+(plugin pro Claude Code jedním příkazem).
 
 ## Nastavení
 
@@ -45,3 +72,12 @@ Atlassianova díla — repo drží jen URL a sha256).
 
 Je Cloud-only: jede nad `/rest/api/3`, které Data Center nemá. Ověřeno probem
 i Atlassianovou vlastní specifikací (0 cest pod `/api/3`, 252 pod `/api/2`).
+
+## Sesterská repa
+
+| Repo | Obsah |
+|---|---|
+| [atlassian-dc-ops](https://github.com/chocholous/atlassian-dc-ops) | vše — MCP + skill + CLI skripty (referenční) |
+| [atlassian-dc-plugin](https://github.com/chocholous/atlassian-dc-plugin) | totéž + marketplace s pluginem pro Claude Code |
+| [atlassian-dc-mcp](https://github.com/chocholous/atlassian-dc-mcp) | jen MCP + skill, bez CLI |
+| **atlassian-dc-cli** (tady) | jen CLI/REST + skill, bez MCP |
