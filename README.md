@@ -26,13 +26,13 @@ spustit shell.
 |---|---|---|
 | **shell / CI / cron** | `atl-check`, `atl-spec`, curl vzor | žádná závislost kromě `curl`, `jq`, bash |
 | **Claude Code** | skripty + skill | skill se načítá z `.claude/skills/` ([docs: Skills](https://code.claude.com/docs/en/skills)), skripty přes Bash |
-| **claude.ai** | skill (fakta o DC API) | složku `.claude/skills/atlassian-dc/` zabal do zipu a nahraj v *Customize → Skills* ([návod](https://support.claude.com/en/articles/12512180-use-skills-in-claude)); skripty tam nepoběží — potřebují síť k tvé instanci |
+| **claude.ai / Claude Desktop (Chat, Cowork)** | skill (fakta o DC API) | složku `.claude/skills/atlassian-dc/` zabal do zipu a nahraj v *Customize → Skills* ([návod](https://support.claude.com/en/articles/12512180-use-skills-in-claude)); skripty v sandboxu nepoběží — potřebují síť k tvé instanci |
 | **jiní agenti / nástroje** | skripty + curl vzor | cokoli, co umí spustit shell |
 
 Chceš místo REST volání MCP nástroje? Sesterská repa:
 [atlassian-dc-mcp](https://github.com/chocholous/atlassian-dc-mcp) (konfigurace)
 nebo [atlassian-dc-plugin](https://github.com/chocholous/atlassian-dc-plugin)
-(plugin pro Claude Code jedním příkazem).
+(plugin jedním příkazem — Claude Code, claude.ai i Claude Desktop/Cowork).
 
 ## Nastavení
 
@@ -78,6 +78,6 @@ i Atlassianovou vlastní specifikací (0 cest pod `/api/3`, 252 pod `/api/2`).
 | Repo | Obsah |
 |---|---|
 | [atlassian-dc-ops](https://github.com/chocholous/atlassian-dc-ops) | vše — MCP + skill + CLI skripty (referenční) |
-| [atlassian-dc-plugin](https://github.com/chocholous/atlassian-dc-plugin) | totéž + marketplace s pluginem pro Claude Code |
+| [atlassian-dc-plugin](https://github.com/chocholous/atlassian-dc-plugin) | totéž + marketplace s pluginem (skill + MCP) pro Claude Code, claude.ai i Claude Desktop/Cowork |
 | [atlassian-dc-mcp](https://github.com/chocholous/atlassian-dc-mcp) | jen MCP + skill, bez CLI |
 | **atlassian-dc-cli** (tady) | jen CLI/REST + skill, bez MCP |
