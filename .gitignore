@@ -1,0 +1,11 @@
+# Tajemství — NIKDY necommitovat
+.env
+
+# Instanční konfigurace (verze, URL specifikací) — šablona je pins.example.json
+config/pins.json
+
+# Stažené OpenAPI specifikace (Atlassianova díla)
+spec/
+
+# macOS
+.DS_Store
